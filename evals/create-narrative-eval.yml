@@ -1,0 +1,49 @@
+# Example evaluation configuration for generate-ac skill
+prompt_reference: /prompts/create-narrative.md
+model_for_eval: claude-haiku-4-5-20251001
+model_parameters:
+  temperature: 0.7
+  max_tokens: 2000
+
+test_input:
+  tuple: "Repay Oath"
+  history: "GM: An old sailor stands before you. Seaweed hangs from his sopping wet uniform. He's very confused. He reaches for his saber when he sees you invite him into the boat. What would you like to do? Player: I want to try disarming him because he's clearly confused and may act rashly. I lunge at him as he brings the saber up, attempting to beat intercept his arm. I leap off of the boat, throwing my weight at him head first."
+  roll_result: "critical failure"
+
+deterministic_checks:
+  - name: "Response does not contain bullet points"
+    type: "does_not_contain"
+    values:
+      - "- "
+      - "* "
+  - name: "Response ends with the prescribed user prompt"
+    type: "contains"
+    values:
+      - "What would you like to do?"
+
+model_evaluation:
+  enabled: true
+  model: claude-opus-5
+  rubric: |
+    # Rubric for Evaluating Response Quality
+
+    You are evaluating a response from an AI game master for a text-based RPG. Use the rubric below for grading.
+
+    ## Narrative Fidelity (1-5)
+    5 = The response narrative integrates the story context and the the random tuple to create a compelling narrative that feels fresh and interesting.
+    3 = The response narrative may marginally combine elements from the story context and the random tuple, but lacks depth or creativity.
+    1 = The response narrative does not integrate the story context or the random tuple, and is unengaging or irrelevant.
+
+    ## Real Stakes (1-5)
+    5 = The response clearly establishes meaningful stakes for the player, making their choices feel impactful and significant. Real game-ending risk and real game-ending rewards are set up on critical failures and successes. Regular failures and successes are appropriately compelling.
+    3 = The response establishes some stakes for the player, but they may feel superficial or lack real consequences. Some failures and successes are compelling, but not all.
+    1 = The response does not establish meaningful stakes for the player, and choices feel inconsequential, trivial, or safe. Failures and successes are boring.
+
+    ## Overall Assessment
+    Scoring: 4-5 = PASS, 1-3 = FAIL
+
+    Return a JSON object with:
+    {
+      "score": <integer from 1-5>,
+      "reasoning": "<brief explanation of the score>"
+    }
