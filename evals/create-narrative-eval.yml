@@ -23,7 +23,7 @@ deterministic_checks:
 
 model_evaluation:
   enabled: true
-  model: claude-opus-5
+  model: claude-sonnet-5
   rubric: |
     # Rubric for Evaluating Response Quality
 

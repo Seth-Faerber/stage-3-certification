@@ -1,4 +1,5 @@
 import json
+import sys
 from typing import Dict, Any
 from anthropic import Anthropic
 
@@ -25,7 +26,7 @@ RUBRIC:
 
 Respond with a JSON object containing:
 - "score": an integer from 1-5
-- "reasoning": a brief explanation of the score
+- "reasoning": a brief explanation of the score in less than 400 tokens.
 
 Example format:
 {{"score": 4, "reasoning": "..."}}
@@ -33,7 +34,7 @@ Example format:
 
     response = client.messages.create(
         model=model,
-        max_tokens=500,
+        max_tokens=1500,
         messages=[
             {
                 "role": "user",
@@ -56,7 +57,8 @@ Example format:
             raise ValueError("No JSON found in response")
     except (json.JSONDecodeError, ValueError):
         score = 3
-        reasoning = f"Failed to parse response: {response_text[:200]}"
+        reasoning = f"Failed to parse response: {response_text}"
+        print(f"Model evaluation parsing failed. Full response:\n{response_text}", file=sys.stderr)
 
     score = max(1, min(5, score))
     pass_flag = score >= 4

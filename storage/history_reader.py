@@ -44,21 +44,17 @@ def read_all_results(prompt_name: str) -> Dict[str, Any]:
     }
 
 def _annotate_with_changes(results: List[Dict], changelog: List[Dict]) -> List[Dict]:
-    changelog_by_timestamp = {c['timestamp']: c for c in changelog}
-
-    annotated = []
-    for result in results:
-        result_copy = result.copy()
+    result_copies = [result.copy() for result in results]
+    for result_copy in result_copies:
         result_copy['change_marker'] = None
 
-        for change_ts, change in changelog_by_timestamp.items():
-            if change_ts <= result['timestamp']:
-                if result_copy['change_marker'] is None or change_ts > result_copy['change_marker']['timestamp']:
-                    result_copy['change_marker'] = change
+    for change in changelog:
+        for result_copy in result_copies:
+            if result_copy.get('change_marker') is None and result_copy['timestamp'] > change['timestamp']:
+                result_copy['change_marker'] = change
+                break
 
-        annotated.append(result_copy)
-
-    return annotated
+    return result_copies
 
 def get_all_prompts() -> List[str]:
     if not RESULTS_DIR.exists():
