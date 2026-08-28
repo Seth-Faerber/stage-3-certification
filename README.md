@@ -51,7 +51,7 @@ deterministic_checks:
 
 model_evaluation:
   enabled: true
-  model: claude-opus-5
+  model: claude-sonnet-5
   rubric: |
     # Scoring Rubric
     
@@ -104,10 +104,13 @@ Open `results/index.html` in your browser to explore:
 ## YAML Configuration Guide
 
 ### prompt_reference
-Path to the prompt/skill file. Use absolute paths starting with `/` (relative to repo root):
+Path to the prompt/skill file. Can be absolute (starting with `/`, relative to repo root) or relative to the `evals/` directory:
 ```yaml
-prompt_reference: /.agents/skills/generate-ac/SKILL.md
+prompt_reference: /prompts/generate-ac.md      # Absolute path from repo root
+# or
+prompt_reference: ../prompts/generate-ac.md    # Relative to evals/ directory
 ```
+The `_prompt_name` field in results is automatically derived from this filename (without extension).
 
 ### model_for_eval
 The Claude model to use for generating outputs:
@@ -154,7 +157,7 @@ Claude-based evaluation using a rubric:
 ```yaml
 model_evaluation:
   enabled: true
-  model: claude-opus-5  # Grading model (can differ from model_for_eval)
+  model: claude-sonnet-5  # Grading model (can differ from model_for_eval)
   rubric: |
     # Scoring Rubric
     
@@ -169,6 +172,22 @@ model_evaluation:
 ```
 
 The model evaluation result is only included if parsing succeeds. Scores 4-5 are considered PASS.
+
+#### Model Selection Guidance
+
+Choose a grading model based on your evaluation complexity and cost constraints:
+
+- **claude-haiku-4-5-20251001**: Fast and cost-effective for simple evaluations. Good for quick iteration and high-volume testing.
+- **claude-sonnet-5** (recommended default): Balanced performance and cost. Handles moderately complex rubrics reliably.
+- **claude-opus-5**: Most capable model. Use for complex, nuanced evaluations that require deep reasoning.
+
+#### Model Evaluation Parameters
+
+The grading model is called with these fixed parameters:
+- `max_tokens: 1500` — Increased from 500 to allow more detailed reasoning
+- The `reasoning` field in responses must be less than 400 tokens
+
+If the model's response cannot be parsed as valid JSON (matching `{"score": <integer>, "reasoning": "<string>"}`), the evaluation defaults to `score: 3` with an error message in the reasoning field (logged to stderr for debugging).
 
 ## Results Format
 
@@ -192,7 +211,7 @@ Each evaluation run generates a JSON file with:
   "deterministic_pass": true/false,
   "model_evaluation": {
     "enabled": true,
-    "model": "claude-opus-5",
+    "model": "claude-sonnet-5",
     "score": 4,
     "reasoning": "...",
     "pass": true/false
@@ -201,6 +220,37 @@ Each evaluation run generates a JSON file with:
   "timing_ms": 10370
 }
 ```
+
+## Error Handling & Debugging
+
+### Model Evaluation Failures
+
+If the grading model returns invalid JSON or the response times out, the evaluation gracefully falls back to:
+- `score: 3` (neutral score)
+- `reasoning: "<error message>"` 
+- `pass: false`
+
+This prevents evaluation runs from failing completely when the model has issues.
+
+**Debug Model Evaluation Issues:**
+- Check stderr output for detailed error messages from failed evaluations
+- Look at the `reasoning` field in results — if it contains an error message, this indicates a parsing failure
+- Verify your rubric returns JSON in the format: `{"score": <integer>, "reasoning": "<string>"}`
+- Ensure reasoning stays under 400 tokens to respect the token limit
+
+### Common Issues
+
+**"score" not an integer**
+- Rubric must return an integer score (1, 2, 3, 4, or 5)
+- Don't return floats or strings
+
+**"reasoning" is too long**
+- Trim verbose reasoning to under 400 tokens
+- Rubric may need to summarize key points instead of full analysis
+
+**JSON parsing fails**
+- Check for trailing commas, unescaped quotes, or other JSON syntax errors
+- Add a test case: run a single evaluation and check stderr for the full response
 
 ## Dashboard Features
 
@@ -221,10 +271,12 @@ Each evaluation run generates a JSON file with:
   - Model evaluation score and reasoning
 
 ### Selection & Pass Rate Calculation
-1. Click on a timeline row
-2. Hold Shift and click another row to select a range
+1. Click on a timeline row to select it
+2. Hold Shift and click another row to select a range (inclusive)
 3. The selection result shows: `Selected: N runs | Passed: M | Pass Rate: X.X%`
 4. Use this to compare pass rates before and after prompt changes
+
+**Change Markers:** Stars (★) indicate where a prompt was modified using `mark-change`. The system associates changes with nearby evaluation runs to help visualize impact. Compare the pass rate of runs before a star with runs after it to measure the effect of that change.
 
 ## Workflow Example
 
