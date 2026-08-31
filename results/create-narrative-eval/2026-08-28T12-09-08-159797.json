@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-08-28T12:09:08.159797Z",
+  "iteration": 1,
+  "prompt_name": "create-narrative-eval",
+  "test_input": "tuple: Repay Oath\nhistory: GM: An old sailor stands before you. Seaweed hangs from his sopping wet uniform. He's very confused. He reaches for his saber when he sees you invite him into the boat. What would you like to do? Player: I want to try disarming him because he's clearly confused and may act rashly. I lunge at him as he brings the saber up, attempting to beat intercept his arm. I leap off of the boat, throwing my weight at him head first.\nroll_result: critical failure",
+  "generated_output": "Your desperate lunge carries you forward with tremendous momentum, but the old sailor's reflexes\u2014honed by decades at sea\u2014prove sharper than his addled mind. As you throw yourself at him, he sidesteps with the practiced ease of a man who has dodged cutlass strikes in actual combat. Your shoulder connects with nothing but air and spray, and the sudden shift in your weight sends you careening past him entirely.\n\nYou hit the wooden dock hard, the impact driving the wind from your lungs. Stars bloom across your vision. The sailor, now thoroughly alarmed by this violent attack from the ferryman of the dead, raises his saber high with both hands and brings it down in a vicious arc aimed at your prone form. The blade whistles through the air where your head had been just a moment before, splintering the dock boards in a shower of splinters.\n\n\"Demon!\" he shrieks, his voice cracking with primal fear. \"You'll not drag me to perdition!\" He raises the blade again, his wet boots scraping against the wood as he positions himself for another strike. His eyes are wild, the confusion replaced entirely by battle-fury now. Blood trickles down your ribs where you struck the dock, and you can taste salt and copper in your mouth.\n\nThe ferryman's boat rocks gently behind you, indifferent to the violence erupting on its threshold. The old sailor stands over you, saber trembling in his white-knuckled grip, ready to strike again.\n\nWhat would you like to do?",
+  "deterministic_checks": {
+    "Response does not contain bullet points": {
+      "type": "does_not_contain",
+      "checks": [
+        {
+          "value": "- ",
+          "passed": true
+        },
+        {
+          "value": "* ",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    },
+    "Response ends with the prescribed user prompt": {
+      "type": "contains",
+      "checks": [
+        {
+          "value": "What would you like to do?",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    }
+  },
+  "deterministic_pass": true,
+  "model_evaluation": {
+    "enabled": true,
+    "model": "claude-sonnet-5",
+    "score": 4,
+    "reasoning": "The response effectively escalates the failed attack into a vivid, high-stakes moment. The narrative integrates prior context (the ferryman, the sailor's confusion, sea-honed reflexes) with the outcome of the player's action, creating a coherent and tense scene rather than a generic miss. Sensory details (splinters, salt and copper taste, trembling saber) ground the failure in visceral consequence. Stakes are clearly real: the player is prone, bleeding, and facing an immediate follow-up strike from an armed, panicked opponent, implying genuine danger of death or serious injury on the next beat. This satisfies both narrative fidelity and stakes fairly well, though it stops just short of an explicit critical failure/reward framing (e.g., no confirmation of near-death threshold or specific escalating risk beyond another swing). Still, the scene reads as tense and consequential, justifying a passing score.",
+    "pass": true
+  },
+  "overall_pass": true,
+  "timing_ms": 10568
+}

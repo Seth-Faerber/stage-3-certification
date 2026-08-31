@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-08-28T12:31:03.815482Z",
+  "iteration": 5,
+  "prompt_name": "create-narrative-eval",
+  "test_input": "tuple: Repay Oath\nhistory: GM: An old sailor stands before you. Seaweed hangs from his sopping wet uniform. He's very confused. He reaches for his saber when he sees you invite him into the boat. What would you like to do? Player: I want to try disarming him because he's clearly confused and may act rashly. I lunge at him as he brings the saber up, attempting to beat intercept his arm. I leap off of the boat, throwing my weight at him head first.\nroll_result: critical failure",
+  "generated_output": "The ferryman's desperate lunge becomes a catastrophe of poor timing and physics. As he hurls himself from the boat with reckless abandon, his head-first trajectory carries him directly into the sailor's rising arm. Rather than intercepting the blade, the ferryman's own momentum drives him onto it like a man throwing himself onto a spear. The cold iron of the saber pierces deep into his shoulder, and the impact sends both figures sprawling backward onto the dock.\n\nThe ferryman crashes hard against the weathered wood, the wind knocked from his lungs. Pain blooms across his shoulder and radiates down his arm in waves of searing heat. Blood\u2014his blood, which he hasn't spilled in centuries of ferrying\u2014pools beneath him in dark rivulets that run between the dock's planks.\n\nThe old sailor staggers backward, still gripping his saber, his confusion now mixed with horror at what he's done. He stares at the weapon in his trembling hands, then at the wounded ferryman sprawled before him. \"I didn't... I didn't mean to...\" the sailor mutters, his voice cracking with the weight of what has transpired.\n\nThe ferryman's arm feels heavy and useless. His boat rocks gently nearby, suddenly feeling impossibly far away. The wound is serious\u2014deep enough that he can feel the cold seeping in alongside the pain, a sensation he thought long forgotten in his immortal existence. The oath that binds him to ferry the dead now feels like a chain, for how can he fulfill his duty while crippled by this mortal injury?\n\nWhat would you like to do?",
+  "deterministic_checks": {
+    "Response does not contain bullet points": {
+      "type": "does_not_contain",
+      "checks": [
+        {
+          "value": "- ",
+          "passed": true
+        },
+        {
+          "value": "* ",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    },
+    "Response ends with the prescribed user prompt": {
+      "type": "contains",
+      "checks": [
+        {
+          "value": "What would you like to do?",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    }
+  },
+  "deterministic_pass": true,
+  "model_evaluation": {
+    "enabled": true,
+    "model": "claude-sonnet-5",
+    "score": 4,
+    "reasoning": "The narrative effectively combines a botched physical action (catastrophic failure/critical miss implied by 'poor timing and physics') with the established fantasy premise of an immortal ferryman, creating a fresh twist where his own momentum causes his injury rather than a straightforward attack. This integrates the story context (ferryman's oath, immortality, ferrying duty) with what appears to be a random failure outcome in a creative way\u2014his immortality being undermined by mortal-feeling pain and cold is a nice thematic touch. The prose is vivid and sensory (blood pooling between planks, cold seeping in, arm feeling heavy). Stakes are meaningfully raised: the ferryman is now wounded, his sacred duty is in jeopardy, and the sailor's horror adds emotional weight and potential for now consequences (guilt, alliance, or further conflict). However, it stops short of clearly establishing game-ending stakes (no immediate mortal peril or clear failure state is spelled out), and the wound's severity is somewhat vague ('the wound is serious') without concrete mechanical implications for the player. The choice prompt at the end is generic ('What would you like to do?') without highlighting specific urgent options, slightly undercutting the tension. Overall it's a compelling, well-integrated scene but stops just short of the highest tier for stakes clarity.",
+    "pass": true
+  },
+  "overall_pass": true,
+  "timing_ms": 12901
+}

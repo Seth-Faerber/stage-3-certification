@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-08-28T12:41:59.571839Z",
+  "iteration": 1,
+  "prompt_name": "create-narrative-eval",
+  "test_input": "tuple: Repay Oath\nhistory: GM: An old sailor stands before you. Seaweed hangs from his sopping wet uniform. He's very confused. He reaches for his saber when he sees you invite him into the boat. What would you like to do? Player: I want to try disarming him because he's clearly confused and may act rashly. I lunge at him as he brings the saber up, attempting to beat intercept his arm. I leap off of the boat, throwing my weight at him head first.\nroll_result: critical failure",
+  "generated_output": "The ferryman's desperate lunge goes catastrophically wrong. As he hurls himself forward with the intention of intercepting the old sailor's arm, his foot catches on the gunwale of the boat. His momentum, already committed, sends him sprawling past the confused seaman entirely. The ferryman crashes hard into the weathered dock behind them, the wind knocked from his lungs.\n\nBut worse\u2014far worse\u2014the collision sends a shockwave through the wooden planks. The sailor, already unsteady and disoriented, stumbles backward with a cry of alarm. His arms windmill frantically as he loses his footing. The saber clatters away across the dock as he tumbles sideways, directly into the dark waters of the Styx.\n\nThe old man thrashes and sputters, his seaweed-laden uniform dragging him down. He's drowning. Again. Or perhaps for the first time, depending on how one counts such things in this place. His confused eyes lock onto the ferryman, still gasping on the dock, and he extends one desperate arm upward.\n\nThere is an ancient law among ferrymen, older than memory itself: a soul who enters the waters of Styx without proper passage is bound to them. The sailor will sink into the depths, and the ferryman will have broken an oath sworn generations ago\u2014the oath to safely convey all souls who board his vessel, and to prevent them from meeting such a fate. The debt is now inverted. The ferryman owes the river a soul, and the river does not forget debts unpaid.\n\nWhat would you like to do?",
+  "deterministic_checks": {
+    "Response does not contain bullet points": {
+      "type": "does_not_contain",
+      "checks": [
+        {
+          "value": "- ",
+          "passed": true
+        },
+        {
+          "value": "* ",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    },
+    "Response ends with the prescribed user prompt": {
+      "type": "contains",
+      "checks": [
+        {
+          "value": "What would you like to do?",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    }
+  },
+  "deterministic_pass": true,
+  "model_evaluation": {
+    "enabled": true,
+    "model": "claude-sonnet-5",
+    "score": 4,
+    "reasoning": "The response effectively escalates a failed action into a compelling cascade of consequences: the ferryman's botched lunge causes the sailor to fall into the Styx, invoking established mythological stakes (drowning, ancient ferryman law, oath-breaking). This integrates the story context (Styx, ferryman, saber-wielding sailor) with a clear narrative causality that feels fresh rather than arbitrary. The stakes are made explicit and severe\u2014broken oaths, a soul debt owed to the river, and implied consequences for the ferryman himself\u2014which gives real weight to the failure. This satisfies both Narrative Fidelity and Real Stakes at a high level. It falls short of a 5 because the mechanism (foot catching gunwale) is a fairly generic slapstick failure trope, and the 'ancient law' exposition feels somewhat expository/tell-don't-show rather than organically dramatized. Still, the consequences are severe enough to create genuine tension and a meaningful branching point for the player's next choice, making this a strong, functional escalation.",
+    "pass": true
+  },
+  "overall_pass": true,
+  "timing_ms": 11126
+}

@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-08-28T12:17:48.892060Z",
+  "iteration": 4,
+  "prompt_name": "create-narrative-eval",
+  "test_input": "tuple: Repay Oath\nhistory: GM: An old sailor stands before you. Seaweed hangs from his sopping wet uniform. He's very confused. He reaches for his saber when he sees you invite him into the boat. What would you like to do? Player: I want to try disarming him because he's clearly confused and may act rashly. I lunge at him as he brings the saber up, attempting to beat intercept his arm. I leap off of the boat, throwing my weight at him head first.\nroll_result: critical failure",
+  "generated_output": "Your desperate lunge carries you forward with all the force of your conviction, but the old sailor's reflexes\u2014honed by decades upon the waves\u2014prove sharper than his confused mind suggests. As you throw yourself at him, he pivots with the practiced ease of a man who has fought in a hundred skirmishes. Your head-first charge meets only empty air where he stood a moment before.\n\nYou crash into the wooden dock with bone-jarring force, the wind knocked clean from your lungs. Stars explode across your vision. Before you can even begin to recover, the sailor's boot comes down hard against your back, pinning you to the weathered planks. The blade of his saber gleams in the grey underworld light as he raises it above you, his eyes wild and unseeing.\n\n\"Demon!\" he screams, his voice hoarse and desperate. \"You'll not drag me to perdition! I swore an oath to my crew\u2014I swore I'd return to them!\"\n\nThe blade trembles in his grip as he holds it poised above your vulnerable form. His weight bears down upon you, and you realize with sudden clarity that this confused soul still believes himself alive, still believes he has something to fight for. The saber begins its descent.\n\nWhat would you like to do?",
+  "deterministic_checks": {
+    "Response does not contain bullet points": {
+      "type": "does_not_contain",
+      "checks": [
+        {
+          "value": "- ",
+          "passed": true
+        },
+        {
+          "value": "* ",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    },
+    "Response ends with the prescribed user prompt": {
+      "type": "contains",
+      "checks": [
+        {
+          "value": "What would you like to do?",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    }
+  },
+  "deterministic_pass": true,
+  "model_evaluation": {
+    "enabled": true,
+    "model": "claude-sonnet-5",
+    "score": 4,
+    "reasoning": "The narrative effectively builds on the established context\u2014a confused, ghostly sailor mistaking the player for a demon\u2014and integrates a failed attack outcome into a vivid, sensory-rich scene. The prose conveys motion, consequence, and character motivation (the sailor's oath to his crew) in a way that feels fresh rather than generic. Stakes are clearly real: the player is pinned with a blade poised to strike, creating immediate life-or-death tension and a critical decision point. This satisfies most of the 'Real Stakes' criteria, though the scene stops short of confirming a game-ending consequence, leaving ambiguity about how severe failure would be. The narrative fidelity is strong, blending emotional and physical stakes with the ongoing 'confused spirit' theme, but it could push further into originality or reveal deeper worldbuilding details for a top score. Overall, it's a well-crafted, tense moment with meaningful risk, just short of top-tier creative integration and consequence clarity.",
+    "pass": true
+  },
+  "overall_pass": true,
+  "timing_ms": 9002
+}

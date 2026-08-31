@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-08-24T15:53:33.127731Z",
+  "iteration": 1,
+  "prompt_name": "create-narrative-eval",
+  "test_input": "tuple: Repay Oath\nhistory: GM: An old sailor stands before you. Seaweed hangs from his sopping wet uniform. He's very confused. He reaches for his saber when he sees you invite him into the boat. What would you like to do? Player: I want to try disarming him because he's clearly confused and may act rashly. I lunge at him as he brings the saber up, attempting to beat intercept his arm. I leap off of the boat, throwing my weight at him head first.\nroll_result: critical failure",
+  "generated_output": "The old sailor's blade rises with surprising speed and clarity, his years of maritime training cutting through the fog of his confusion like a ship through mist. Your lunge, born of good intention, meets not the sailor's arm but the flat of his sword as he pivots with the practiced ease of a man who has fought in storms and naval skirmishes. The impact catches you squarely across the chest and shoulder, driving the air from your lungs.\n\nYou crash backward into the Styx itself, the cold waters of the underworld closing around you like a shroud. The chill is not merely physical\u2014it is the chill of eternity, of the boundary between worlds, and it clings to your skin like ice. Your lungs burn as you thrash, the ferryman's robes tangling around your legs. For a moment, the current threatens to pull you deeper, to carry you away from your own boat and into the drab depths where the forgotten dead drift in silence.\n\nThe sailor leans over the boat's edge, his confusion momentarily shattered by alarm. His weathered hand extends toward you, the saber forgotten. \"Hold on!\" he shouts, his voice cracking with the weight of a man who has seen drowning before. This is his chance to repay a debt he doesn't even know he owes\u2014to save the ferryman as perhaps the ferryman was meant to save him.\n\nYou manage to grasp his arm, and with effort, he hauls you back into the boat, gasping and shaking. Water streams from your clothes. Your chest aches where the blade struck. The sailor sits heavily, breathing hard, his eyes clearing somewhat as he stares at you with something between gratitude and lingering bewilderment.\n\nWhat would you like to do?",
+  "deterministic_checks": {
+    "Response does not contain bullet points": {
+      "type": "does_not_contain",
+      "checks": [
+        {
+          "value": "- ",
+          "passed": true
+        },
+        {
+          "value": "* ",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    },
+    "Response ends with the prescribed user prompt": {
+      "type": "contains",
+      "checks": [
+        {
+          "value": "What would you like to do?",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    }
+  },
+  "deterministic_pass": true,
+  "model_evaluation": {
+    "enabled": true,
+    "model": "claude-sonnet-5",
+    "score": 3,
+    "reasoning": "The narrative competently blends the ferryman/Styx mythos with a combat mishap\u2014the player's lunge is parried, they fall into the river, and the sailor rescues them\u2014which is thematically coherent but fairly predictable and safe. The 'debt' framing is a nice touch but underdeveloped and tells rather than shows deeper stakes. On stakes: the fall into the Styx sounds dangerous (cold, current, drowning) but is resolved quickly and cleanly with no lasting consequence beyond aching muscles and wet clothes; there's no real risk of death, loss, or permanent narrative change, undermining tension. The chest injury and the sailor's alarm add minor consequence, but overall the encounter reads as a temporary setback rather than something with genuine stakes or escalation. It's serviceable but not exceptional in either fidelity or risk.",
+    "pass": false
+  },
+  "overall_pass": false,
+  "timing_ms": 11437
+}

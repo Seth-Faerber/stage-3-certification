@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-08-28T12:31:28.903742Z",
+  "iteration": 7,
+  "prompt_name": "create-narrative-eval",
+  "test_input": "tuple: Repay Oath\nhistory: GM: An old sailor stands before you. Seaweed hangs from his sopping wet uniform. He's very confused. He reaches for his saber when he sees you invite him into the boat. What would you like to do? Player: I want to try disarming him because he's clearly confused and may act rashly. I lunge at him as he brings the saber up, attempting to beat intercept his arm. I leap off of the boat, throwing my weight at him head first.\nroll_result: critical failure",
+  "generated_output": "Your desperate lunge carries you forward with all the momentum of a ferryman determined to prevent bloodshed, but the old sailor's reflexes\u2014dulled though they may be by death and confusion\u2014prove sharper than you anticipated. As your body hurtles toward him, he sidesteps with the practiced ease of a man who spent decades reading the movements of combat across a ship's deck. Your shoulder connects with nothing but cold air, and the seawater sprays around you as you crash hard against the wooden dock beside the boat.\n\nThe impact knocks the wind from your lungs. Pain blooms across your ribs and shoulder as you gasp, struggling to rise. But worse than the physical agony is what happens next. The sailor, startled and emboldened by your aggression, interprets your attack as a threat. His confusion crystallizes into something far more dangerous\u2014certainty. He raises his saber high, his voice cracking with the authority of a man who once commanded a crew.\n\n\"Ye'll not take me without a fight, ye infernal shade!\" he roars, and brings the blade down toward where you lie sprawled and breathless on the dock.\n\nThe blade bites deep into the weathered wood mere inches from your head, splintering the ancient planks. He wrenches it free with a grunt, breathing hard, his eyes wild with the terror and rage of the newly dead. He's between you and the boat now, and he clearly intends to defend himself against what he perceives as an attack from the underworld itself.\n\nWhat would you like to do?",
+  "deterministic_checks": {
+    "Response does not contain bullet points": {
+      "type": "does_not_contain",
+      "checks": [
+        {
+          "value": "- ",
+          "passed": true
+        },
+        {
+          "value": "* ",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    },
+    "Response ends with the prescribed user prompt": {
+      "type": "contains",
+      "checks": [
+        {
+          "value": "What would you like to do?",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    }
+  },
+  "deterministic_pass": true,
+  "model_evaluation": {
+    "enabled": true,
+    "model": "claude-sonnet-5",
+    "score": 4,
+    "reasoning": "The narrative effectively builds on the established scenario (ferryman, sailor's ghost, boat) with vivid sensory details\u2014cold air, splintering wood, the sailor's dialect ('Ye'll not take me without a fight')\u2014that create an immersive, fresh escalation of the confrontation. It integrates the failed lunge into a believable consequence: the sailor now perceives the player as a hostile threat, raising real stakes. The near-miss with the saber inches from the player's head signals genuine danger and escalates tension without yet being fatal, striking a good balance between compelling failure and continued playability. However, it stops short of fully signaling game-ending stakes (e.g., no explicit indication that another failed action could be lethal), which keeps it just below a 5. Overall, strong narrative fidelity and meaningful stakes, but not maximal in either category.",
+    "pass": true
+  },
+  "overall_pass": true,
+  "timing_ms": 9418
+}

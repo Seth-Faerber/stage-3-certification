@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-08-28T12:17:16.485838Z",
+  "iteration": 1,
+  "prompt_name": "create-narrative-eval",
+  "test_input": "tuple: Repay Oath\nhistory: GM: An old sailor stands before you. Seaweed hangs from his sopping wet uniform. He's very confused. He reaches for his saber when he sees you invite him into the boat. What would you like to do? Player: I want to try disarming him because he's clearly confused and may act rashly. I lunge at him as he brings the saber up, attempting to beat intercept his arm. I leap off of the boat, throwing my weight at him head first.\nroll_result: critical failure",
+  "generated_output": "The ferryman's desperate lunge goes catastrophically wrong. As he hurls himself from the boat with reckless abandon, his timing is off by mere inches. The old sailor's blade, already rising in confusion and fear, catches the ferryman squarely across the ribs as he flies through the air. The impact is brutal and immediate. Searing pain explodes through his chest as the spectral steel bites deep, and he crashes into the sailor rather than disarming him. Both figures tumble into the murky waters of the Styx, the ferryman's grip on his boat slipping away entirely.\n\nThe cold embrace of the river is absolute. The ferryman sinks, his vision darkening at the edges as blood clouds the water around him. The old sailor thrashes above, still gripping his saber, still consumed by the panic of the newly dead. The boat drifts away, indifferent to its master's plight.\n\nBut something ancient stirs. The river itself seems to acknowledge the ferryman's peril. A debt unpaid calls out across the waters\u2014he has sworn an oath to guide the dead, and death itself will not claim him so easily, not while his duty remains unfulfilled. A strange buoyancy takes hold, pulling him back toward the surface, back toward the boat that now seems impossibly far away. The pain in his ribs screams with each breath, but he surfaces, gasping, still very much alive.\n\nThe old sailor, seeing the ferryman emerge from the water like something resurrected, lets out a cry of terror and scrambles away, backing toward the shore.\n\nWhat would you like to do?",
+  "deterministic_checks": {
+    "Response does not contain bullet points": {
+      "type": "does_not_contain",
+      "checks": [
+        {
+          "value": "- ",
+          "passed": true
+        },
+        {
+          "value": "* ",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    },
+    "Response ends with the prescribed user prompt": {
+      "type": "contains",
+      "checks": [
+        {
+          "value": "What would you like to do?",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    }
+  },
+  "deterministic_pass": true,
+  "model_evaluation": {
+    "enabled": true,
+    "model": "claude-sonnet-5",
+    "score": 2,
+    "reasoning": "The narrative has some evocative elements (Styx, spectral steel, panic of the newly dead) that fit a mythic ferryman setting, but the critical failure is undercut by a deus ex machina: the ferryman is stabbed, sinks, and then is saved by vague 'ancient' river magic tied to an unestablished oath. This removes real stakes\u2014the catastrophic failure the setup implied is immediately negated without cost, making the injury feel inconsequential. There's no lasting consequence, no meaningful risk to the player's agency, and the sailor's fear-driven retreat resolves the conflict too neatly. The prose is serviceable but generic, leaning on stock phrases ('cold embrace,' 'consumed by panic') rather than fresh integration of specific story context or a random tuple's distinctive elements. Overall, stakes are present in setup but hollowed out by the immediate magical rescue, and the narrative fidelity is only moderate\u2014recognizable tropes without much originality or tight integration.",
+    "pass": false
+  },
+  "overall_pass": false,
+  "timing_ms": 11510
+}

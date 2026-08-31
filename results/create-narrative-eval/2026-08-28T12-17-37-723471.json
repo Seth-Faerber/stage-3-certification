@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-08-28T12:17:37.723471Z",
+  "iteration": 3,
+  "prompt_name": "create-narrative-eval",
+  "test_input": "tuple: Repay Oath\nhistory: GM: An old sailor stands before you. Seaweed hangs from his sopping wet uniform. He's very confused. He reaches for his saber when he sees you invite him into the boat. What would you like to do? Player: I want to try disarming him because he's clearly confused and may act rashly. I lunge at him as he brings the saber up, attempting to beat intercept his arm. I leap off of the boat, throwing my weight at him head first.\nroll_result: critical failure",
+  "generated_output": "Your desperate lunge carries you forward with all the force of your conviction, but the old sailor's confusion transforms in an instant into something far more dangerous\u2014muscle memory. His weathered hands move with the precision of decades spent in naval combat, and you realize too late that whatever confusion clouds his mind, his body remembers every lesson it ever learned.\n\nAs you throw your weight at him, he sidesteps with the fluidity of a man who has fought in a hundred boarding actions. Your momentum carries you past him, and the flat of his saber catches you across the back of your skull with a sickening crack. The world tilts violently. Pain blooms like a terrible flower behind your eyes.\n\nYou crash hard onto the dock, the wind driven from your lungs. Your vision swims and darkens at the edges. The old sailor stands over you, chest heaving, his blade still raised. He looks down at you with an expression caught between terror and rage, and for a moment you think he means to finish what his body has started. But then something in his eyes shifts\u2014a flicker of recognition, perhaps, or the weight of what he's done settling upon him like a shroud.\n\nHe staggers backward, away from you, his saber falling from nerveless fingers to clatter against the wooden dock. He sinks to his knees, staring at his own hands as if they belong to a stranger. The confusion returns to his face, but now it mingles with something worse: the dawning horror of a man who has just committed violence he cannot explain or control.\n\nYour head throbs with a dull, insistent ache. You can taste copper in your mouth.\n\nWhat would you like to do?",
+  "deterministic_checks": {
+    "Response does not contain bullet points": {
+      "type": "does_not_contain",
+      "checks": [
+        {
+          "value": "- ",
+          "passed": true
+        },
+        {
+          "value": "* ",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    },
+    "Response ends with the prescribed user prompt": {
+      "type": "contains",
+      "checks": [
+        {
+          "value": "What would you like to do?",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    }
+  },
+  "deterministic_pass": true,
+  "model_evaluation": {
+    "enabled": true,
+    "model": "claude-sonnet-5",
+    "score": 4,
+    "reasoning": "The narrative effectively integrates the story context (confused old sailor, boarding action reflexes) with a physical confrontation, creating a vivid and coherent scene. The prose is evocative and consistent with an action-driven RPG tone, showing consequence (getting struck down) and a meaningful shift in the NPC's emotional state (horror at his own violence), which adds narrative depth. Stakes are present\u2014physical injury, blood, disorientation\u2014and the failure feels consequential rather than trivial, though it stops short of being a critical, game-ending outcome. The moment where the sailor could have 'finished' the player but doesn't establishes tension and real risk without crossing into permanent failure, which is appropriate for a mid-scene beat but keeps the stakes just below a 5. Overall it's a strong combination of narrative fidelity and stakes, but the resolution feels slightly safe since the protagonist survives without any lasting narrative changes to their status or resources beyond pain, keeping it a solid 4 rather than a 5.",
+    "pass": true
+  },
+  "overall_pass": true,
+  "timing_ms": 11167
+}

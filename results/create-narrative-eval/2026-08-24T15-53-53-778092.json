@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-08-24T15:53:53.778092Z",
+  "iteration": 3,
+  "prompt_name": "create-narrative-eval",
+  "test_input": "tuple: Repay Oath\nhistory: GM: An old sailor stands before you. Seaweed hangs from his sopping wet uniform. He's very confused. He reaches for his saber when he sees you invite him into the boat. What would you like to do? Player: I want to try disarming him because he's clearly confused and may act rashly. I lunge at him as he brings the saber up, attempting to beat intercept his arm. I leap off of the boat, throwing my weight at him head first.\nroll_result: critical failure",
+  "generated_output": "The ferryman's desperate lunge carries him forward with all the force of his conviction, but the old sailor's reflexes, honed by decades upon the mortal seas, prove sharper than expected. As the ferryman's head drives toward the sailor's arm, the confused man pivots with the instinctive grace of a seasoned fighter. The ferryman's momentum carries him past his target entirely, and the sailor's blade\u2014still rising\u2014catches him across the ribs with a searing line of fire.\n\nThe ferryman staggers backward, his hand flying to his side where warmth blooms beneath his fingers. The wound is not deep enough to be fatal, but it burns with the particular sting of iron meeting flesh. He stumbles, nearly losing his footing on the wet dock, while the old sailor stares at his own blade in horror, as if it moved of its own accord.\n\n\"I didn't\u2014\" the sailor stammers, his confusion deepening into something like anguish. \"I didn't mean to\u2014\" His grip loosens on the saber, and it clatters to the wooden planks between them. The man's eyes fill with the terrible weight of what he's just done, and in that moment, something shifts. The confusion seems to crack like ice, revealing beneath it a soul drowning in regret for a life of violence. Perhaps this is the moment where he might finally understand the gravity of where he is and what he must face.\n\nBut first, the ferryman must tend to his wound, and the blood continues to seep between his fingers.\n\nWhat would you like to do?",
+  "deterministic_checks": {
+    "Response does not contain bullet points": {
+      "type": "does_not_contain",
+      "checks": [
+        {
+          "value": "- ",
+          "passed": true
+        },
+        {
+          "value": "* ",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    },
+    "Response ends with the prescribed user prompt": {
+      "type": "contains",
+      "checks": [
+        {
+          "value": "What would you like to do?",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    }
+  },
+  "deterministic_pass": true,
+  "model_evaluation": {
+    "enabled": true,
+    "model": "claude-sonnet-5",
+    "score": 3,
+    "reasoning": "The narrative shows some creativity with the failed grapple turning into an accidental wound, and the sailor's emotional arc (confusion to regret) adds some depth. However, without visibility into the specific story context or random tuple that should have been integrated, it's hard to confirm strong fidelity\u2014the scene reads as a fairly generic combat-miss trope (attacker overextends, gets cut, other party horrified). The stakes are moderate: the ferryman is wounded but not gravely, and the sailor's psychological shift is described but not tied to any immediate risk or reward. There's no clear indication of escalating danger, permanent consequences, or a critical failure/success threshold\u2014the wound is 'not deep enough to be fatal,' which undercuts tension. The ending prompt ('What would you like to do?') leaves the stakes open but doesn't clarify what's genuinely at risk (e.g., bleeding out, losing the sailor's cooperation, missing a critical opportunity). Overall, it's competent but not exceptional in either category, landing in the middle range for both fidelity and stakes.",
+    "pass": false
+  },
+  "overall_pass": false,
+  "timing_ms": 13054
+}

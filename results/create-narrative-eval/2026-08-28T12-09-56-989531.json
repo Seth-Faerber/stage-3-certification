@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-08-28T12:09:56.989531Z",
+  "iteration": 2,
+  "prompt_name": "create-narrative-eval",
+  "test_input": "tuple: Repay Oath\nhistory: GM: An old sailor stands before you. Seaweed hangs from his sopping wet uniform. He's very confused. He reaches for his saber when he sees you invite him into the boat. What would you like to do? Player: I want to try disarming him because he's clearly confused and may act rashly. I lunge at him as he brings the saber up, attempting to beat intercept his arm. I leap off of the boat, throwing my weight at him head first.\nroll_result: critical failure",
+  "generated_output": "Your desperate lunge carries you forward with all the momentum of your body weight, but the old sailor's reflexes\u2014honed by decades at sea\u2014prove far sharper than his confused mind suggests. As you launch yourself toward him, he pivots with the grace of a man who has fought in a hundred naval engagements. Your head-first charge meets nothing but empty air as he sidesteps, and worse, his saber comes up in a vicious arc that catches you across the shoulder and back.\n\nFire blooms across your left side. The blade bites deep, and you feel warm blood spilling down your ribs as you crash hard onto the dock, gasping. The impact drives the wind from your lungs. Above you, the old sailor stands trembling, his eyes wild with panic and adrenaline. He raises the saber again, ready to strike a finishing blow, but then something breaks through the fog of his confusion. Perhaps it is the sight of your blood pooling on the weathered wood, or perhaps some deep sailor's instinct recognizes a ferryman when he sees one.\n\nHis arm wavers. The saber lowers slowly. \"What... what have I done?\" he whispers, his voice cracking. The weapon slips from his fingers and clatters onto the dock beside you. He sinks to his knees, staring at the blood on his blade as if seeing it for the first time. \"I didn't mean... I thought...\" His words trail into nothing.\n\nThe wound across your shoulder throbs with a deep, persistent ache. You will need to tend to it soon, or infection may claim you where the blade did not.\n\nWhat would you like to do?",
+  "deterministic_checks": {
+    "Response does not contain bullet points": {
+      "type": "does_not_contain",
+      "checks": [
+        {
+          "value": "- ",
+          "passed": true
+        },
+        {
+          "value": "* ",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    },
+    "Response ends with the prescribed user prompt": {
+      "type": "contains",
+      "checks": [
+        {
+          "value": "What would you like to do?",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    }
+  },
+  "deterministic_pass": true,
+  "model_evaluation": {
+    "enabled": true,
+    "model": "claude-sonnet-5",
+    "score": 3,
+    "reasoning": "The narrative delivers a serviceable action beat\u2014failed lunge, counterattack, wound, and a moment of remorse from the sailor\u2014but it lacks distinctive worldbuilding or fresh imagery beyond generic combat tropes ('fire blooms,' 'honed by decades at sea'). There's no clear indication of how the random tuple elements are woven in, and the sailor's abrupt shift to guilt-ridden remorse feels convenient rather than earned, reducing narrative depth. On stakes, the wound is presented as consequential (bleeding, infection risk) and there's a real failure state, which is good, but the resolution undercuts tension: the antagonist immediately disarms and grovels, defusing the threat almost as soon as it's introduced. This makes the failure feel less consequential than it could be, since the danger evaporates quickly. Overall, the response is competent but not exceptional\u2014solid but formulaic, with stakes that are present but somewhat blunted by the quick de-escalation.",
+    "pass": false
+  },
+  "overall_pass": false,
+  "timing_ms": 11874
+}

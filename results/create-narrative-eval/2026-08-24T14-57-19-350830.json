@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-08-24T14:57:19.350830Z",
+  "iteration": 5,
+  "prompt_name": "create-narrative-eval",
+  "test_input": "tuple: Repay Oath\nhistory: GM: An old sailor stands before you. Seaweed hangs from his sopping wet uniform. He's very confused. He reaches for his saber when he sees you invite him into the boat. What would you like to do? Player: I want to try disarming him because he's clearly confused and may act rashly. I lunge at him as he brings the saber up, attempting to beat intercept his arm. I leap off of the boat, throwing my weight at him head first.\nroll_result: critical failure",
+  "generated_output": "Your desperate lunge carries you forward with reckless momentum, but the old sailor's reflexes\u2014dulled though they may be by confusion and the waters of Styx\u2014prove sharper than you anticipated. As you throw your weight at him, he sidesteps with the practiced ease of a man who spent decades reading the movements of enemies across crowded decks. Your headlong charge meets only empty air and the spray of river water.\n\nYou crash hard into the shallow bank, the impact driving the wind from your lungs. Pain blooms across your ribs as stones bite into your side. Worse still, your sudden aggression has shattered what little composure the sailor possessed. His eyes go wild with terror and rage. He raises his saber high, his weathered hands trembling with the fury of a man who believes himself under attack by some infernal creature.\n\nThe blade comes down in a wild arc aimed at your prone form. But something stays his hand at the last moment\u2014not mercy, but recognition. His eyes focus on your face, and the saber wavers. \"You,\" he gasps, his voice cracking with the weight of sudden memory. \"You swore an oath. Years ago. You promised my daughter you'd watch over her on the merchant routes.\"\n\nHis hands lower slowly, the saber dropping to his side. The rage drains from his face, replaced by something far more dangerous: the crushing weight of betrayal. \"I died believing you kept that promise. But you're here, ferrying the dead. How many did you fail to protect while you worked this cursed river?\"\n\nThe question hangs in the damp air between you, heavy as a stone.\n\nWhat would you like to do?",
+  "deterministic_checks": {
+    "Response does not contain bullet points": {
+      "type": "does_not_contain",
+      "checks": [
+        {
+          "value": "- ",
+          "passed": true
+        },
+        {
+          "value": "* ",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    },
+    "Response ends with the prescribed user prompt": {
+      "type": "contains",
+      "checks": [
+        {
+          "value": "What would you like to do?",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    }
+  },
+  "deterministic_pass": true,
+  "model_evaluation": {
+    "enabled": true,
+    "model": "claude-opus-5",
+    "score": 3,
+    "reasoning": "Failed to parse response: ",
+    "pass": false
+  },
+  "overall_pass": false,
+  "timing_ms": 16136
+}

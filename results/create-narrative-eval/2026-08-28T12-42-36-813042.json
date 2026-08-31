@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-08-28T12:42:36.813042Z",
+  "iteration": 4,
+  "prompt_name": "create-narrative-eval",
+  "test_input": "tuple: Repay Oath\nhistory: GM: An old sailor stands before you. Seaweed hangs from his sopping wet uniform. He's very confused. He reaches for his saber when he sees you invite him into the boat. What would you like to do? Player: I want to try disarming him because he's clearly confused and may act rashly. I lunge at him as he brings the saber up, attempting to beat intercept his arm. I leap off of the boat, throwing my weight at him head first.\nroll_result: critical failure",
+  "generated_output": "The ferryman's desperate lunge becomes a catastrophe of momentum and misjudgment. As the old sailor raises his saber in confusion and alarm, the ferryman throws himself forward with reckless abandon. But the boat rocks beneath his feet at the precise moment he commits his weight, and his trajectory goes wildly awry. Instead of intercepting the sailor's arm, the ferryman's skull connects hard with the sailor's shoulder, sending them both sprawling backward.\n\nThe impact is tremendous. The sailor crashes against the gunwale with a bone-jarring thud, the wind knocked from his lungs. But worse, the ferryman tumbles sideways, his feet leaving the deck entirely. For a sickening moment, he hangs suspended over the black waters of the Styx itself. His fingers scrabble for purchase on the boat's edge, finding only slick wood and spray. The saber falls from the sailor's grip and clatters into the depths below, swallowed by darkness.\n\nThe ferryman plunges into the river.\n\nThe cold is absolute and unforgiving. The waters embrace him like a tomb, and immediately he understands something has changed. The Styx does not welcome the living. His limbs grow heavy as if weighted with iron. He can feel the current pulling at him, not toward the far shore, but downward into depths unknown. His lungs burn. Above, he can see the sailor's silhouette leaning over the edge of the boat, shouting something\u2014a warning, an oath, a plea for help.\n\nThe ferryman is drowning, and every second his grip on consciousness weakens.\n\nWhat would you like to do?",
+  "deterministic_checks": {
+    "Response does not contain bullet points": {
+      "type": "does_not_contain",
+      "checks": [
+        {
+          "value": "- ",
+          "passed": true
+        },
+        {
+          "value": "* ",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    },
+    "Response ends with the prescribed user prompt": {
+      "type": "contains",
+      "checks": [
+        {
+          "value": "What would you like to do?",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    }
+  },
+  "deterministic_pass": true,
+  "model_evaluation": {
+    "enabled": true,
+    "model": "claude-sonnet-5",
+    "score": 4,
+    "reasoning": "The narrative effectively builds on established context (ferryman, Styx, sailor conflict) with vivid, escalating action\u2014the failed lunge, the saber lost to the depths, and the ferryman's plunge into the mythologically significant river. The detail that 'the Styx does not welcome the living' adds fresh thematic depth tied to the setting's mythology, giving the scene a sense of specificity rather than generic peril. Stakes are clearly real and immediate: the ferryman is drowning, his consciousness fading, and there's implied lethal danger tied to the river's unique properties (weighted limbs, downward current). This creates a tense, high-consequence moment that demands player action. However, it stops short of a 5 because the outcome (rescue vs. death) isn't yet fully dramatized in terms of specific mechanical stakes (e.g., what happens if the player fails to act in time is left somewhat abstract, relying on 'every second... weakens' rather than a harder deadline or clearer failure state). Still, the combination of vivid sensory detail, mythological grounding, and immediate danger make this a strong, compelling scene that meets most criteria for both narrative fidelity and real stakes.",
+    "pass": true
+  },
+  "overall_pass": true,
+  "timing_ms": 12694
+}

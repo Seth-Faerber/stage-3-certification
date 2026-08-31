@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-08-24T14:56:41.158084Z",
+  "iteration": 3,
+  "prompt_name": "create-narrative-eval",
+  "test_input": "tuple: Repay Oath\nhistory: GM: An old sailor stands before you. Seaweed hangs from his sopping wet uniform. He's very confused. He reaches for his saber when he sees you invite him into the boat. What would you like to do? Player: I want to try disarming him because he's clearly confused and may act rashly. I lunge at him as he brings the saber up, attempting to beat intercept his arm. I leap off of the boat, throwing my weight at him head first.\nroll_result: critical failure",
+  "generated_output": "Your lunge is swift and desperate, but the old sailor's reflexes\u2014honed by decades at sea\u2014prove sharper than your desperation. As you throw your weight forward, he pivots with the grace of a man who has fought in storms and battles alike. Your collision with his arm sends you sprawling past him entirely, and you crash hard into the wooden dock behind him, the wind knocked from your lungs.\n\nThe sailor staggers backward, his saber still clutched firmly in his weathered grip. But it is not rage that fills his eyes now\u2014it is something far worse. Betrayal. Confusion melting into terrible understanding. He looks down at you gasping on the dock, then back at his own trembling hands, then at the river itself. His lips move, but no sound comes out at first.\n\n\"You... you tried to take it from me,\" he whispers hoarsely. \"My blade. My only proof.\" His voice cracks. \"I swore an oath to return this saber to my daughter. I swore it on my life, and I died before I could keep that promise. That's why I'm here. That's why I can't...\" He trails off, gripping the saber so tightly his knuckles turn white. \"And you\u2014you tried to take it.\"\n\nThe old sailor takes a step back toward the edge of the dock, away from you and away from your boat. His eyes have gone distant and haunted. He does not raise the blade again, but something far more dangerous has taken root in his expression: despair.\n\nWhat would you like to do?",
+  "deterministic_checks": {
+    "Response does not contain bullet points": {
+      "type": "does_not_contain",
+      "checks": [
+        {
+          "value": "- ",
+          "passed": true
+        },
+        {
+          "value": "* ",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    },
+    "Response ends with the prescribed user prompt": {
+      "type": "contains",
+      "checks": [
+        {
+          "value": "What would you like to do?",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    }
+  },
+  "deterministic_pass": true,
+  "model_evaluation": {
+    "enabled": true,
+    "model": "claude-opus-5",
+    "score": 3,
+    "reasoning": "Failed to parse response: {\"score\": 4, \"reasoning\": \"The response is well-written and cohesive: it resolves the player's failed action concretely (sprawling on the dock, winded), and it deepens the scene by revealing the ghost",
+    "pass": false
+  },
+  "overall_pass": false,
+  "timing_ms": 13579
+}

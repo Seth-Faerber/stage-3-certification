@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-08-28T12:17:27.997839Z",
+  "iteration": 2,
+  "prompt_name": "create-narrative-eval",
+  "test_input": "tuple: Repay Oath\nhistory: GM: An old sailor stands before you. Seaweed hangs from his sopping wet uniform. He's very confused. He reaches for his saber when he sees you invite him into the boat. What would you like to do? Player: I want to try disarming him because he's clearly confused and may act rashly. I lunge at him as he brings the saber up, attempting to beat intercept his arm. I leap off of the boat, throwing my weight at him head first.\nroll_result: critical failure",
+  "generated_output": "Your desperate lunge carries you forward with all the force of your conviction, but the old sailor's reflexes\u2014honed by decades upon the waves\u2014betray none of the confusion that clouds his mind. As you hurtle toward him, head-first like a charging bull, he pivots with surprising grace. Your shoulder connects with empty air where his torso had been mere moments before, and your momentum carries you past him entirely.\n\nYou crash hard against the wooden dock, the impact driving the wind from your lungs. Stars burst across your vision as your ribs strike the weathered planks. Behind you, you hear the unmistakable sound of steel being drawn fully from its sheath\u2014a metallic whisper that speaks of a blade well-maintained despite the sailor's waterlogged condition.\n\nWhen your vision clears enough to look back, the old man stands over you, his saber raised high, his eyes wild and unfocused. Seaweed drips from his uniform onto the dock beside your prone form. \"Stay back, demon!\" he shouts, his voice cracking with terror and rage. \"I'll not be dragged to perdition by your tricks!\" His hands tremble, but his grip on the weapon remains firm.\n\nYou are sprawled on your back, gasping for breath, with a confused and armed soul standing directly over you. The ferryman's pole lies abandoned in the boat behind you, and your passenger shows no sign of recognizing you as anything but a threat.\n\nWhat would you like to do?",
+  "deterministic_checks": {
+    "Response does not contain bullet points": {
+      "type": "does_not_contain",
+      "checks": [
+        {
+          "value": "- ",
+          "passed": true
+        },
+        {
+          "value": "* ",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    },
+    "Response ends with the prescribed user prompt": {
+      "type": "contains",
+      "checks": [
+        {
+          "value": "What would you like to do?",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    }
+  },
+  "deterministic_pass": true,
+  "model_evaluation": {
+    "enabled": true,
+    "model": "claude-sonnet-5",
+    "score": 4,
+    "reasoning": "The narrative effectively builds on the established scenario\u2014a failed physical attack against a confused, armed sailor who perceives the player as a supernatural threat. It integrates sensory details (seaweed, steel being drawn, wooden dock impact) that feel grounded in the ferryman/sailor context, creating a vivid and immersive scene. The stakes are clearly real: the player is prone, winded, and facing an armed, panicked opponent who could strike at any moment. This creates genuine tension and a critical decision point. However, the scene stops just short of forcing an immediate action or showing consequences of the failed lunge in a way that escalates stakes further (e.g., an actual swing or strike). The stakes are compelling but the moment is somewhat static, ending on a question rather than deepening the peril further. Overall, strong narrative integration and real tension place this in the passing range, just below a perfect score due to slightly restrained escalation of danger.",
+    "pass": true
+  },
+  "overall_pass": true,
+  "timing_ms": 9723
+}

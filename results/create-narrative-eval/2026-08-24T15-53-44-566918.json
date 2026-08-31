@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-08-24T15:53:44.566918Z",
+  "iteration": 2,
+  "prompt_name": "create-narrative-eval",
+  "test_input": "tuple: Repay Oath\nhistory: GM: An old sailor stands before you. Seaweed hangs from his sopping wet uniform. He's very confused. He reaches for his saber when he sees you invite him into the boat. What would you like to do? Player: I want to try disarming him because he's clearly confused and may act rashly. I lunge at him as he brings the saber up, attempting to beat intercept his arm. I leap off of the boat, throwing my weight at him head first.\nroll_result: critical failure",
+  "generated_output": "Your leap from the boat is desperate and bold, but the old sailor's reflexes\u2014honed by decades at sea\u2014prove sharper than your own. As you hurl yourself toward him, he sidesteps with the practiced ease of a man who has dodged cutlass strikes in actual combat. Your momentum carries you past him entirely, and you crash hard against the weathered dock with a bone-jarring impact that drives the wind from your lungs.\n\nThe sailor staggers backward, his saber still trembling in his white-knuckled grip. He stares at you sprawled on the wooden planks, gasping for breath, and something shifts in his expression. The confusion doesn't vanish, but it mingles now with something else\u2014a grim recognition. He looks down at his blade, then at you, then at the dark waters of the Styx lapping against the dock's edge.\n\n\"You tried to stop me from drawing steel,\" he says quietly, his voice rough as gravel. \"Even though I came at you like a madman.\" He lowers the saber slowly, letting its point touch the dock. \"I took an oath once, years ago. Swore I'd never let a man go down without a fight.\" He pauses, studying you with eyes that seem to be clearing by degrees. \"But I'm dead now, aren't I? And you... you were trying to keep me from hurting you, not to hurt me back.\"\n\nHe sheathes his saber with deliberate slowness. The debt between you has shifted\u2014he owes you restraint now, whether he fully understands why or not.\n\nWhat would you like to do?",
+  "deterministic_checks": {
+    "Response does not contain bullet points": {
+      "type": "does_not_contain",
+      "checks": [
+        {
+          "value": "- ",
+          "passed": true
+        },
+        {
+          "value": "* ",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    },
+    "Response ends with the prescribed user prompt": {
+      "type": "contains",
+      "checks": [
+        {
+          "value": "What would you like to do?",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    }
+  },
+  "deterministic_pass": true,
+  "model_evaluation": {
+    "enabled": true,
+    "model": "claude-sonnet-5",
+    "score": 2,
+    "reasoning": "The narrative is coherent and atmospheric (Styx, sailor, saber), but the failed leap resolves into an oddly convenient, low-stakes outcome: the player crashes but suffers no real consequence, and the antagonist immediately de-escalates into gratitude and restraint. This undercuts tension\u2014there's no real risk of harm, death, or lasting narrative cost from the failed action, making the encounter feel safe rather than perilous. The dialogue about oaths and debts is somewhat generic and doesn't leverage the story context or established stakes in a fresh or compelling way. Combined with the lack of meaningful failure consequences (bruised pride at most) and a success outcome that isn't particularly rewarding either, this fails to meet the bar for real stakes or narrative creativity expected in a high-quality response.",
+    "pass": false
+  },
+  "overall_pass": false,
+  "timing_ms": 9209
+}

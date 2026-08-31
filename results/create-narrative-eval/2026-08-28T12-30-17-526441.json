@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-08-28T12:30:17.526441Z",
+  "iteration": 1,
+  "prompt_name": "create-narrative-eval",
+  "test_input": "tuple: Repay Oath\nhistory: GM: An old sailor stands before you. Seaweed hangs from his sopping wet uniform. He's very confused. He reaches for his saber when he sees you invite him into the boat. What would you like to do? Player: I want to try disarming him because he's clearly confused and may act rashly. I lunge at him as he brings the saber up, attempting to beat intercept his arm. I leap off of the boat, throwing my weight at him head first.\nroll_result: critical failure",
+  "generated_output": "The ferryman's desperate lunge goes catastrophically wrong. As he hurls himself forward with all his weight, the old sailor's confused reflexes sharpen into something far more dangerous\u2014muscle memory from decades of naval combat takes over. The saber comes up not in panic but in a practiced arc, and the ferryman's headlong charge meets the blade at precisely the wrong angle.\n\nSteel bites deep into the ferryman's shoulder as he crashes into the sailor. Both figures tumble backward, the ferryman's momentum carrying them both off the dock and into the dark waters of the Styx. The cold grip of the river is immediate and absolute. The ferryman gasps, his vision swimming as blood clouds the water around him in a spreading plume of deep crimson.\n\nThe old sailor, still gripped by confusion and adrenaline, thrashes nearby. His saber sinks into the depths, lost to the murky current. The ferryman's boat, untethered and unguarded, begins to drift away on its own, following the river's inexorable pull downstream. Without it, there is no way to ferry souls. Without it, the ferryman is stranded.\n\nThe shoulder wound burns with a cold fire that cuts deeper than any mortal pain. The waters of Styx do not heal the living\u2014they only drag them down, deeper and deeper. The ferryman must act quickly, or the river will claim him as surely as it claims the dead.\n\nWhat would you like to do?",
+  "deterministic_checks": {
+    "Response does not contain bullet points": {
+      "type": "does_not_contain",
+      "checks": [
+        {
+          "value": "- ",
+          "passed": true
+        },
+        {
+          "value": "* ",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    },
+    "Response ends with the prescribed user prompt": {
+      "type": "contains",
+      "checks": [
+        {
+          "value": "What would you like to do?",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    }
+  },
+  "deterministic_pass": true,
+  "model_evaluation": {
+    "enabled": true,
+    "model": "claude-sonnet-5",
+    "score": 4,
+    "reasoning": "The narrative effectively integrates mythological setting (Styx, ferryman, soul-ferrying duties) with the combat scenario, creating a vivid and consequential scene. The imagery of blood clouding the water, the lost saber, and the drifting boat all feel purposeful and interconnected. The stakes are clearly established: the ferryman is wounded, stranded without his boat, and facing the corrosive properties of the Styx's water on the living. This creates real urgency and a ticking clock element. The consequences of losing the boat (inability to perform his function) and the wound (potential death/being claimed by the river) are meaningful and game-relevant. However, it stops short of a perfect score because the specific 'game-ending' stakes aren't fully crystallized\u2014while danger is implied, the exact failure state (death, permanent stranding, etc.) isn't explicitly framed as irreversible. The prose is competent and moody but relies on somewhat familiar tropes (cold fire, inexorable pull, crimson plumes) rather than truly fresh imagery. Overall, this is a strong, functional GM response that creates tension and integrates the scenario well, just short of exceptional distinctiveness.",
+    "pass": true
+  },
+  "overall_pass": true,
+  "timing_ms": 10960
+}

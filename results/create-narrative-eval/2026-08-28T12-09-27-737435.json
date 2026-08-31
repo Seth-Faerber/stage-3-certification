@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-08-28T12:09:27.737435Z",
+  "iteration": 3,
+  "prompt_name": "create-narrative-eval",
+  "test_input": "tuple: Repay Oath\nhistory: GM: An old sailor stands before you. Seaweed hangs from his sopping wet uniform. He's very confused. He reaches for his saber when he sees you invite him into the boat. What would you like to do? Player: I want to try disarming him because he's clearly confused and may act rashly. I lunge at him as he brings the saber up, attempting to beat intercept his arm. I leap off of the boat, throwing my weight at him head first.\nroll_result: critical failure",
+  "generated_output": "Your desperate lunge carries you forward with all the momentum of your ferryman's frame, but the old sailor's reflexes\u2014honed by decades upon the waves\u2014prove sharper than his addled mind suggests. As you launch yourself at him, he sidesteps with the fluid grace of a man who has danced with death upon the deck a thousand times. Your shoulder passes harmlessly through the space where he stood a moment before.\n\nThe saber comes up not in panic, but in practiced precision. The blade catches you across the ribs as you tumble past him, and white-hot pain blooms across your left side. You crash hard onto the dock, the wind driven from your lungs. The sailor stands over you now, chest heaving, his confusion replaced by something far more dangerous: the muscle memory of a man who has killed before.\n\n\"Ye thought to take me down?\" he snarls, his voice thick with an accent that tastes of salt and storms. He raises the saber again, and in that moment, something shifts in his eyes. A flicker of recognition, perhaps, or the ghost of an oath sworn long ago. His arm trembles. The blade wavers.\n\n\"I... I made a promise,\" he whispers, almost to himself. His grip loosens on the saber's hilt. \"To Poseidon himself. Never to strike down one who offers passage to the dead.\" The weapon falls from his fingers and clatters onto the weathered wood of the dock.\n\nYou lie bleeding, gasping for breath, while the old sailor stands frozen above you\u2014caught between the man he was and the shade he has become.\n\nWhat would you like to do?",
+  "deterministic_checks": {
+    "Response does not contain bullet points": {
+      "type": "does_not_contain",
+      "checks": [
+        {
+          "value": "- ",
+          "passed": true
+        },
+        {
+          "value": "* ",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    },
+    "Response ends with the prescribed user prompt": {
+      "type": "contains",
+      "checks": [
+        {
+          "value": "What would you like to do?",
+          "passed": true
+        }
+      ],
+      "overall_pass": true
+    }
+  },
+  "deterministic_pass": true,
+  "model_evaluation": {
+    "enabled": true,
+    "model": "claude-sonnet-5",
+    "score": 4,
+    "reasoning": "The narrative fidelity is strong: it weaves the ferryman identity, an old sailor with saber, Poseidon, and 'passage to the dead' into a cohesive and vivid scene that feels specific rather than generic. The prose is evocative and ties character backstory (oath to Poseidon) into the outcome in a way that feels earned rather than arbitrary. On stakes, the response does establish real consequences\u2014the player takes a wound ('white-hot pain,' 'lie bleeding, gasping for breath') and faces a life-or-death moment, with the sailor's internal conflict creating tension about whether the player will be finished off. This gives regular failure real weight. However, the stakes fall short of clearly signaling game-ending risk\u2014there's no indication of how severe the wound is (fatal bleed-out, stat loss, etc.) or what a critical failure/success would have meant, and the resolution (sailor drops weapon) resolves the tension a bit too neatly without leaving lasting uncertainty. This keeps it from a 5, but it's still compelling and impactful enough for a strong pass at 4.",
+    "pass": true
+  },
+  "overall_pass": true,
+  "timing_ms": 11877
+}
