@@ -101,6 +101,25 @@ Open `results/index.html` in your browser to explore:
 - Detailed evaluation results
 - Pass rate trends with shift+click selection
 
+## Viewing Iteration Results
+
+All evaluation iterations are saved in the `results/` directory:
+
+**Location:** `results/{skill-name}/`
+- Each evaluation run is saved as a timestamped JSON file (e.g., `2026-08-28T12-43-26-885853.json`)
+- Files are organized by skill/prompt name with ISO timestamps
+
+**Quick Access:**
+- `results/index.html` — Start here for the dashboard overview
+- `results/{skill-name}_timeline.html` — Interactive timeline for a specific skill showing all iterations
+- Individual JSON files — Raw evaluation data for each run
+
+**Reading Results:**
+- Open the timeline HTML to see a chronological view of all iterations with pass/fail indicators
+- Click any row to expand and see full test input, generated output, and evaluation scores
+- Use shift+click to select ranges and compare pass rates before/after prompt changes
+- Check the JSON files directly for programmatic access to all evaluation data
+
 ## YAML Configuration Guide
 
 ### prompt_reference
