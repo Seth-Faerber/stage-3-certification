@@ -2,7 +2,6 @@
 import sys
 import argparse
 from pathlib import Path
-import os
 from datetime import datetime
 from anthropic import Anthropic
 from dotenv import load_dotenv
@@ -32,9 +31,6 @@ def run_eval(eval_file: str, num_runs: int = 20):
     model_params = config['model_parameters']
 
     client = Anthropic()
-    api_key = os.environ.get('ANTHROPIC_API_KEY')
-    if not api_key:
-        raise ValueError("ANTHROPIC_API_KEY environment variable not set")
 
     passed_count = 0
     failed_count = 0
